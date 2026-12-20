@@ -1,0 +1,62 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Test and coverage output
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+
+# Python tooling
+.mypy_cache/
+.ruff_cache/
+.pyre/
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# IDE and operating system files
+.vscode/
+.idea/
+*.suo
+*.user
+.DS_Store
+Thumbs.db
+
+# Build and distribution output
+build/
+dist/
+*.egg-info/
+
+# Application runtime files
+jobs/*
+!jobs/.gitkeep
+
+# Local uploads and generated files
+uploads/
+generated/
+certificates/
+*.pdf
+*.zip
+
+# Keep the template store and default templates in source control.
+# The following rules are intentionally limited to avoid hiding certificate assets.
+template_store/*.bg
+
+# Local logs
+*.log
+logs/

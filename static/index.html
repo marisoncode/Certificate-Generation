@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Achariya Certificate Studio</title>
+<style>
+@font-face{font-family:Poppins;src:url('/fonts/Poppins-Regular.ttf') format('truetype');font-weight:400}
+@font-face{font-family:Poppins;src:url('/fonts/Poppins-Medium.ttf') format('truetype');font-weight:500}
+@font-face{font-family:Poppins;src:url('/fonts/Poppins-SemiBold.ttf') format('truetype');font-weight:600}
+@font-face{font-family:Poppins;src:url('/fonts/Poppins-Bold.ttf') format('truetype');font-weight:700}
+:root{--ink:#172536;--muted:#64748b;--line:#dce3eb;--panel:#fff;--bg:#f2f5f9;--brand:#0b6170;--gold:#d6ad45}
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{font:14px/1.45 Poppins,Segoe UI,Arial,sans-serif;color:var(--ink);background:var(--bg);overflow:hidden}
+.app{height:100vh;min-height:560px;display:flex;flex-direction:column}
+.topbar{height:76px;flex:0 0 76px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:10px 24px;gap:18px}
+.brand{display:flex;align-items:center;gap:13px;min-width:0}.brand img{width:54px;height:54px;object-fit:contain}.brand h1{font-size:19px;margin:0;line-height:1.2}.brand p{margin:3px 0 0;color:var(--muted);font-size:12px}
+.top-tag{border:1px solid #d7e6e9;background:#eff8f8;color:#17606a;padding:7px 12px;border-radius:20px;font-size:12px;font-weight:700}
+.workspace{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 365px;gap:16px;padding:16px}
+.preview-panel,.form-panel{background:var(--panel);border:1px solid var(--line);border-radius:13px;min-height:0;box-shadow:0 6px 24px #19324b0b}
+.preview-panel{display:flex;flex-direction:column;padding:16px;overflow:hidden}.panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px;flex-wrap:wrap}
+.panel-head h2,.form-panel h2{font-size:16px;margin:0}.hint{color:var(--muted);font-size:12px}
+select,input[type=file],input[type=text]{width:100%;border:1px solid var(--line);border-radius:8px;background:#fff;padding:9px 10px;font:inherit;color:var(--ink)}
+select:focus,input:focus{outline:2px solid #9bd2d8;outline-offset:1px}
+.category-control{width:min(290px,100%)}.category-control label,.field label{display:block;font-weight:700;font-size:12px;margin-bottom:5px}
+.preview-stage{flex:1;min-height:260px;background:linear-gradient(135deg,#e9eef4,#f7f9fb);border:1px dashed #cbd5e1;border-radius:10px;padding:12px;overflow:hidden}
+#frame{position:relative;width:100%;height:100%;min-height:260px;background:#fff;box-shadow:0 8px 28px #102a431c;overflow:hidden}
+iframe{position:absolute;width:1123px;height:794px;border:0;transform-origin:top left;background:white}
+.preview-foot{display:flex;justify-content:space-between;gap:12px;padding-top:10px;flex-wrap:wrap}
+.form-panel{padding:18px;overflow-y:auto}.form-panel h2{margin-bottom:5px}.form-panel .intro{margin:0 0 17px}
+.field{margin-bottom:15px}.field .hint{display:block;margin-top:4px;font-weight:400}.check{display:flex;align-items:center;gap:8px;font-weight:500!important}
+button{font:inherit;cursor:pointer;border:0}.primary{width:100%;padding:11px 14px;border-radius:8px;background:var(--brand);color:#fff;font-weight:700}.primary:disabled{opacity:.6;cursor:wait}
+.secondary{padding:8px 11px;border-radius:8px;background:#f2f5f8;border:1px solid var(--line);color:var(--ink)}
+#result{margin-top:14px}.notice{padding:10px;border-radius:8px;background:#fff3f0;border:1px solid #f1c7bd;color:#873d30;font-size:12px;margin:8px 0}.ok{background:#eef8f2;border-color:#b9dfc6;color:#21623b}
+.dl{display:block;text-align:center;padding:11px;background:#176b55;color:white;border-radius:8px;text-decoration:none;font-weight:700;margin-top:9px}
+progress{width:100%;height:12px}table{width:100%;border-collapse:collapse;font-size:12px}td,th{padding:5px;border-bottom:1px solid var(--line);text-align:left}.scroll{max-height:180px;overflow:auto}
+#boot{margin:8px 16px}
+@media(max-width:900px){body{overflow:auto}.app{height:auto;min-height:100vh}.workspace{grid-template-columns:1fr}.preview-panel{min-height:65vh}.form-panel{overflow:visible}.topbar{height:auto;min-height:70px;flex-wrap:wrap}.preview-stage{min-height:350px}}
+@media(max-width:520px){.workspace{padding:9px;gap:10px}.topbar{padding:9px 13px}.brand img{width:44px;height:44px}.brand h1{font-size:16px}.top-tag{display:none}.preview-panel,.form-panel{padding:12px}.preview-stage{min-height:250px;padding:5px}}
+</style></head>
+<body>
+<div class="app">
+<header class="topbar">
+ <div class="brand"><img src="/achariya-logo.webp" alt="Achariya logo" onerror="this.src='/achariya-logo.png'"><div><h1>Achariya Certificate Studio</h1><p>Branded certificate creation and bulk PDF generation</p></div></div>
+ <div class="top-tag">CERTIFICATE MANAGEMENT</div>
+</header>
+<div id="boot" class="notice" hidden></div>
+<main class="workspace">
+ <section class="preview-panel">
+  <div class="panel-head">
+   <div><h2>Certificate template preview</h2><span class="hint">Choose a category to switch the design.</span></div>
+   <div class="category-control"><label for="previewCat">Certificate category</label><select id="previewCat"></select></div>
+  </div>
+  <div class="preview-stage"><div id="frame"><iframe id="preview" sandbox="allow-scripts" title="Certificate preview"></iframe></div></div>
+  <div class="preview-foot"><span class="hint">A4 landscape · Logo and candidate photo included</span><span class="hint" id="selectedLabel"></span></div>
+ </section>
+ <aside class="form-panel">
+  <h2>Generate certificates</h2><p class="hint intro">Upload your candidate sheet and matching photographs to create individual PDFs.</p>
+  <form id="gen">
+   <div class="field"><label for="data">Candidate Excel / CSV</label><input type="file" id="data" accept=".xlsx,.xlsm,.csv" required><span class="hint">Required columns: name, department, category. <a href="/api/sample.csv">Download sample sheet</a>.</span></div>
+   <div class="field"><label for="photos">Candidate photographs ZIP</label><input type="file" id="photos" accept=".zip" required><span class="hint">Name each photo using the candidate ID, e.g. CS101.jpg.</span></div>
+   <div class="field"><label for="cat">Default category</label><select id="cat"></select><span class="hint">Used when a candidate row has no category.</span></div>
+   <div class="field"><label class="check"><input type="checkbox" id="merge"> Also create one combined PDF</label></div>
+   <button class="primary" id="go" type="submit">Generate PDF certificates</button>
+  </form>
+  <div id="result" aria-live="polite"></div>
+ </aside>
+</main></div>
+<script>
+const $=s=>document.querySelector(s);let current=null;
+async function api(url,opts){const r=await fetch(url,opts);let b=null;try{b=await r.json()}catch(_){}if(!r.ok){const d=b&&b.detail;if(Array.isArray(d))throw{message:d.map(x=>x.msg).join('; ')};throw(d&&typeof d==='object')?d:{message:d||'Request failed ('+r.status+')'}}return b}
+function node(tag,txt,cls){const n=document.createElement(tag);if(txt!=null)n.textContent=txt;if(cls)n.className=cls;return n}
+function fit(){
+    const frame=$('#frame'),preview=$('#preview');
+    if(!frame||!preview)return;
+    const scale=Math.min(frame.clientWidth/1123,frame.clientHeight/794);
+    preview.style.width='1123px';
+    preview.style.height='794px';
+    preview.style.transformOrigin='top left';
+    preview.style.transform=`scale(${scale})`;
+    preview.style.left=`${Math.max(0,(frame.clientWidth-1123*scale)/2)}px`;
+    preview.style.top=`${Math.max(0,(frame.clientHeight-794*scale)/2)}px`;
+}
+const previewFrame=$('#frame');
+if(previewFrame)new ResizeObserver(fit).observe(previewFrame);
+window.addEventListener('resize',fit);
+function select(name){current=name;$('#previewCat').value=name||'';$('#cat').value=name||'';$('#preview').src=name?'/api/templates/'+encodeURIComponent(name)+'/preview?t='+Date.now():'about:blank';$('#selectedLabel').textContent=name?name.replace(/_/g,' ')+' template':''}
+async function loadTemplates(want){const{templates}=await api('/api/templates');const preferred=['Attendance','Appreciation','Achievement','Participation','Excellence','Merit','Winner','Course_Completion'];const ordered=[...preferred.filter(x=>templates.includes(x)),...templates.filter(x=>!preferred.includes(x))];$('#previewCat').replaceChildren();$('#cat').replaceChildren(new Option('Use category column',''));ordered.forEach(n=>{const label=n.replace(/_/g,' ');$('#previewCat').append(new Option(label,n));$('#cat').append(new Option(label,n))});select(ordered.includes(want)?want:ordered[0]||null);fit()}
+$('#previewCat').onchange=e=>select(e.target.value);
+$('#cat').onchange=e=>{if(e.target.value)select(e.target.value)};
+$('#gen').onsubmit=async e=>{e.preventDefault();const out=$('#result');out.replaceChildren();const fd=new FormData();fd.append('data_file',$('#data').files[0]);fd.append('photos_zip',$('#photos').files[0]);fd.append('default_category',$('#cat').value);fd.append('merge',$('#merge').checked);$('#go').disabled=true;try{const j=await api('/api/jobs',{method:'POST',body:fd});if(j.warnings.length)out.append(problems('Photo checks',j.warnings,true));poll(j.job_id)}catch(err){out.append(problems(err.message,err.problems||[]));$('#go').disabled=false}};
+function problems(title,items,soft){const b=node('div',null,'notice'+(soft?' ok':''));b.append(node('strong',title));if(items.length){const ul=node('ul');items.slice(0,20).forEach(x=>ul.append(node('li',x)));b.append(ul)}return b}
+async function poll(id){const out=$('#result');let j;try{j=await api('/api/jobs/'+id)}catch(err){out.append(problems(err.message,[]));$('#go').disabled=false;return}let bar=out.querySelector('progress');if(!bar){bar=node('progress');out.append(bar,node('p','', 'hint'))}bar.max=j.total||1;bar.value=j.done;out.querySelector('p.hint').textContent=j.done+' of '+j.total+' processed';if(j.status==='done'||j.status==='failed')return finish(j,id);setTimeout(()=>poll(id),1000)}
+function finish(j,id){$('#go').disabled=false;const out=$('#result');out.querySelectorAll('progress,p.hint').forEach(n=>n.remove());if(j.status==='failed')out.append(problems(j.message,[]));else{out.append(problems(j.generated+' certificate'+(j.generated===1?'':'s')+' ready',[],true));const a=node('a','Download ZIP','dl');a.href='/api/jobs/'+id+'/download';out.append(a)}if(j.error_count){out.append(problems(j.error_count+' row(s) skipped',[]));const t=node('table'),h=node('tr');['Row','Name','Problem'].forEach(x=>h.append(node('th',x)));t.append(h);j.errors.forEach(er=>{const tr=node('tr');[er.row,er.name,er.reason].forEach(v=>tr.append(node('td',v)));t.append(tr)});const w=node('div',null,'scroll');w.append(t);out.append(w)}}
+function boot(msg){const b=$('#boot');b.textContent=msg;b.hidden=false}
+if(location.protocol==='file:')boot('Start the FastAPI server and open http://localhost:8000 instead.');else loadTemplates().catch(()=>boot('Cannot reach the server. Check that uvicorn is running.'));
+</script></body></html>

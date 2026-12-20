@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>{{ name }} - Certificate</title>
+<style>
+@font-face{font-family:Poppins;src:url("{{ poppins_regular }}");font-weight:400}
+@font-face{font-family:Poppins;src:url("{{ poppins_medium }}");font-weight:500}
+@font-face{font-family:Poppins;src:url("{{ poppins_semibold }}");font-weight:600}
+@font-face{font-family:Poppins;src:url("{{ poppins_bold }}");font-weight:700}
+@page{size:A4 landscape;margin:0}
+*{box-sizing:border-box}
+html,body{width:297mm;height:210mm;margin:0}
+body{overflow:hidden;font-family:Poppins,Arial,sans-serif;color:#17243b;background:#f8f5ed;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.certificate{position:absolute;inset:0;width:297mm;height:210mm;overflow:hidden;background:
+ radial-gradient(circle at 50% 48%,rgba(255,255,255,.96),rgba(247,243,232,.96)),
+ #f8f5ed}
+.certificate:before{content:"";position:absolute;inset:8mm;border:1mm solid #c69a47;box-shadow:inset 0 0 0 2mm #17365f,inset 0 0 0 3mm #d8ba78}
+.side{position:absolute;left:0;top:0;width:20mm;height:210mm;background:#17365f}
+.side:after{content:"";position:absolute;left:20mm;top:0;width:3mm;height:210mm;background:#c69a47}
+.corner{position:absolute;width:22mm;height:22mm;border-color:#c69a47}
+.corner.tl{left:12mm;top:12mm;border-left:.7mm solid;border-top:.7mm solid}
+.corner.tr{right:12mm;top:12mm;border-right:.7mm solid;border-top:.7mm solid}
+.corner.bl{left:12mm;bottom:12mm;border-left:.7mm solid;border-bottom:.7mm solid}
+.corner.br{right:12mm;bottom:12mm;border-right:.7mm solid;border-bottom:.7mm solid}
+.brand{position:absolute;right:18mm;top:15mm;width:43mm;text-align:center}
+.brand img{display:block;width:25mm;height:25mm;object-fit:contain;margin:0 auto 1mm}
+.brand strong{display:block;font-size:3mm;letter-spacing:.35mm;color:#17365f}
+.brand span{display:block;font-size:1.9mm;letter-spacing:.55mm;color:#99712d;text-transform:uppercase}
+.heading{position:absolute;left:55mm;right:55mm;top:19mm;text-align:center}
+.heading h1{margin:0;font-family:Georgia,"Times New Roman",serif;font-size:13mm;font-weight:400;letter-spacing:3.2mm;color:#17365f;text-indent:3.2mm}
+.heading h2{margin:2mm 0 0;font-size:5mm;font-weight:700;letter-spacing:2.2mm;color:#99712d;text-indent:2.2mm}
+.heading .rule{width:52mm;height:.55mm;margin:3mm auto 0;background:#c69a47}
+.photo{position:absolute;left:33mm;top:64mm;width:45mm;height:45mm;border:.9mm solid #c69a47;border-radius:50%;padding:1.4mm;background:#fff;box-shadow:0 2mm 5mm rgba(23,54,95,.18)}
+.photo img{display:block;width:100%;height:100%;object-fit:cover;border-radius:50%}
+.content{position:absolute;left:85mm;right:30mm;top:54mm;text-align:center}
+.prelude{font-size:3.8mm;font-weight:500;letter-spacing:.15mm}
+.recipient{margin:4mm auto 1mm;padding:0 4mm 2mm;border-bottom:.55mm solid #c69a47;font-family:Georgia,"Times New Roman",serif;font-size:11mm;line-height:1.05;color:#17365f;max-width:175mm}
+.department{min-height:6mm;font-size:3.8mm;font-weight:700;letter-spacing:.45mm;color:#99712d;text-transform:uppercase}
+.statement{max-width:169mm;margin:4mm auto 0;font-size:3.7mm;line-height:1.55}
+.statement strong{color:#17365f;font-weight:700}
+.meta{display:flex;justify-content:center;gap:10mm;margin-top:4mm;font-size:3mm;color:#566176}
+.meta strong{color:#17365f}
+.footer{position:absolute;left:88mm;right:38mm;bottom:16mm;display:flex;justify-content:flex-end}
+.signature{width:62mm;text-align:center;font-size:2.8mm}
+.signature:before{content:"";display:block;border-top:.45mm solid #17365f;margin-bottom:1.5mm}
+.signature strong{display:block;font-family:Georgia,"Times New Roman",serif;font-size:4.2mm;color:#17365f}
+.signature span{color:#99712d}
+</style>
+</head>
+<body>
+<main class="certificate">
+  <div class="side"></div>
+  <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+  <div class="brand">
+    {% if logo %}<img src="{{ logo }}" alt="Achariya World Class Education logo">{% endif %}
+    <strong>ACHARIYA</strong><span>World Class Education</span>
+  </div>
+  <header class="heading">
+    <h1>CERTIFICATE</h1>
+    {% set category_name = category | default(name, true) | replace("_"," ") %}
+    {% if category_name | lower == "attendance" %}
+      <h2>OF ATTENDANCE</h2>
+    {% else %}
+      <h2>OF {{ category_name | upper }}</h2>
+    {% endif %}
+    <div class="rule"></div>
+  </header>
+  <div class="photo"><img src="{{ photo }}" alt="Candidate photograph"></div>
+  <section class="content">
+    <div class="prelude">THIS CERTIFICATE IS PROUDLY PRESENTED TO</div>
+    <div class="recipient">{{ name }}</div>
+    <div class="department">{{ department | default("Department", true) }}</div>
+    <div class="statement">
+      {% if category_name | lower == "attendance" %}
+        has secured <strong>{{ attendance_percentage | default("100%", true) }} attendance</strong>
+        during the Academic Year <strong>{{ academic_year | default("2026 - 2027", true) }}</strong>.
+      {% else %}
+        {{ achievement | default("For outstanding achievement and contribution", true) }}.
+      {% endif %}
+      {% if event %}<br>{{ event }}{% endif %}
+    </div>
+    <div class="meta">
+      <span>Date: <strong>{{ date | default("12 March 2026", true) }}</strong></span>
+      <span>Academic Year: <strong>{{ academic_year | default("2026 - 2027", true) }}</strong></span>
+    </div>
+  </section>
+  <footer class="footer">
+    <div class="signature">
+      <strong>{{ signatory | default("Principal", true) }}</strong>
+      <span>{{ designation | default("Achariya World Class Education", true) }}</span>
+    </div>
+  </footer>
+</main>
+</body>
+</html>

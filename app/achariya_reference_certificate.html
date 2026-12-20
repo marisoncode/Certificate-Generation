@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>{{ name }}</title>
+<!-- FINAL LOCKED VERTICAL SPACING: heading 43mm; presented-to 78mm; recipient 91mm; department 113mm; statement 127mm; thanks 151mm. -->
+<style>
+@font-face{font-family:Poppins;src:url("{{ poppins_regular }}");font-weight:400}
+@font-face{font-family:Poppins;src:url("{{ poppins_semibold }}");font-weight:600}
+@font-face{font-family:Poppins;src:url("{{ poppins_bold }}");font-weight:700}
+@page{size:A4 landscape;margin:0}
+*{box-sizing:border-box}
+html,body{width:297mm;height:210mm;margin:0}
+body{overflow:hidden;font-family:Poppins,Arial,sans-serif;background:#e9edf2;color:#10244a;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.certificate{position:absolute;inset:0;width:297mm;height:210mm;overflow:hidden;background:#f7f5ee}
+.certificate:before{content:"";position:absolute;inset:6mm;border:.55mm solid #9eb1c2;z-index:20}
+.corner{position:absolute;z-index:2}
+.tl{left:-20mm;top:-27mm;width:82mm;height:82mm;background:#092e62;transform:rotate(45deg)}
+.tl-accent{left:-23mm;top:-5mm;width:78mm;height:8mm;background:#20a8d8;transform:rotate(45deg)}
+.tr{right:-20mm;top:-27mm;width:82mm;height:82mm;background:#092e62;transform:rotate(45deg)}
+.tr-accent{right:-23mm;top:-5mm;width:78mm;height:8mm;background:#20a8d8;transform:rotate(45deg)}
+.bl{left:-24mm;bottom:-32mm;width:88mm;height:88mm;background:#092e62;transform:rotate(45deg)}
+.bl-accent{left:-27mm;bottom:-7mm;width:84mm;height:8mm;background:#20a8d8;transform:rotate(45deg)}
+.br{right:-24mm;bottom:-32mm;width:88mm;height:88mm;background:#092e62;transform:rotate(45deg)}
+.br-accent{right:-27mm;bottom:-7mm;width:84mm;height:8mm;background:#20a8d8;transform:rotate(45deg)}
+.lower-left-panel{position:absolute;left:0;bottom:0;width:38mm;height:62mm;background:#092e62;z-index:6}
+.field{position:absolute;left:38mm;right:38mm;top:9mm;bottom:9mm;background:#fffdf7;z-index:5}
+.brand{position:absolute;left:50%;top:13mm;transform:translateX(-50%);height:27mm;width:66mm;text-align:center;z-index:14}
+.brand img{height:27mm;width:66mm;object-fit:contain;display:block;margin:0 auto}
+.heading{text-align:center;position:absolute;left:30mm;right:30mm;top:43mm;z-index:12}
+.heading h1{font-family:Georgia,"Times New Roman",serif;font-size:20mm;font-weight:700;letter-spacing:1.5mm;text-indent:1.5mm;line-height:.9;margin:0;color:#09295d}
+.heading h2{font-family:Poppins,Arial,sans-serif;font-size:7mm;font-weight:600;letter-spacing:1.2mm;text-indent:1.2mm;margin:4mm 0 0;color:#09295d}
+.prelude{text-align:center;position:absolute;left:30mm;right:30mm;top:78mm;font-family:Georgia,"Times New Roman",serif;font-style:italic;font-size:6.2mm;z-index:12}
+.recipient{text-align:center;position:absolute;left:35mm;right:35mm;top:91mm;font-family:"Segoe Script","Brush Script MT",cursive;font-size:16mm;line-height:1;color:#159fd3;z-index:12;white-space:nowrap;overflow:hidden}
+.department-row{position:absolute;left:50mm;right:50mm;top:113mm;text-align:center;font-family:Georgia,"Times New Roman",serif;font-size:5.4mm;z-index:12}
+.department-row .department{display:inline-block;min-width:88mm;border-bottom:.35mm dotted #777;font-weight:700;padding:0 3mm 1mm}
+.statement{position:absolute;left:48mm;right:48mm;top:127mm;text-align:center;font-family:Georgia,"Times New Roman",serif;font-size:5.6mm;line-height:1.42;z-index:12}
+.statement strong{font-family:Poppins,Arial,sans-serif;font-weight:700}
+.thanks{position:absolute;left:48mm;right:48mm;top:151mm;text-align:center;font-family:Georgia,"Times New Roman",serif;font-size:5.4mm;font-weight:700;z-index:12}
+.signature{position:absolute;left:50%;bottom:12mm;transform:translateX(-50%);width:74mm;text-align:center;z-index:12}
+.signature-script{font-family:"Segoe Script","Brush Script MT",cursive;font-size:8mm;line-height:.9;color:#10244a;height:10mm}
+.signature-line{border-top:.45mm solid #09295d;padding-top:1.3mm;font-family:Poppins,Arial,sans-serif;font-size:4mm;font-weight:700;color:#159fd3;text-transform:uppercase}
+.signature-role{font-family:Georgia,"Times New Roman",serif;font-size:3.5mm;margin-top:.8mm}
+.signature-designation{font-family:Poppins,Arial,sans-serif;font-size:3mm;font-weight:600;margin-top:.6mm;color:#10244a}
+.candidate-photo{position:absolute;left:16mm;top:31mm;width:39mm;height:39mm;border-radius:50%;border:1.4mm solid #20a8d8;padding:1mm;background:#fff;z-index:12}
+.candidate-photo img{width:100%;height:100%;object-fit:cover;border-radius:50%;display:block}
+.event-date{position:absolute;left:43mm;bottom:14mm;width:57mm;text-align:center;font-family:Poppins,Arial,sans-serif;font-size:3.3mm;font-weight:700;color:#092e62;z-index:14;line-height:1.35;letter-spacing:.08mm;background:transparent;padding:0}
+.signature-tagline{font-family:Poppins,Arial,sans-serif;font-size:2.2mm;font-weight:500;margin-top:.8mm;color:#10244a}
+.category-badge{position:absolute;right:20mm;bottom:16mm;width:46mm;height:46mm;border-radius:50%;background:#092e62;box-shadow:0 0 0 1.2mm #20a8d8,0 2mm 4mm #092e6259;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#fff;z-index:13;overflow:hidden}
+.category-badge .leaf-left,.category-badge .leaf-right{position:absolute;top:11mm;width:8mm;height:22mm;z-index:2}
+.category-badge .leaf-left{left:5mm}
+.category-badge .leaf-right{right:5mm}
+.category-badge .leaf-left:before,.category-badge .leaf-left:after,.category-badge .leaf-right:before,.category-badge .leaf-right:after{content:"";position:absolute;width:3.5mm;height:5.5mm;background:#a8d9ec;border-radius:100% 0 100% 0}
+.category-badge .leaf-left:before{left:-2mm;top:4mm;transform:rotate(-25deg)}
+.category-badge .leaf-left:after{left:-2mm;top:11mm;transform:rotate(-25deg)}
+.category-badge .leaf-right:before{right:-2mm;top:4mm;transform:rotate(115deg)}
+.category-badge .leaf-right:after{right:-2mm;top:11mm;transform:rotate(115deg)}
+.category-badge>*:not(.leaf-left):not(.leaf-right){position:relative;z-index:3}
+.category-badge .badge-kicker{font-family:Poppins,Arial,sans-serif;font-size:2.2mm;font-weight:700;letter-spacing:.18mm;text-transform:uppercase;color:#fff}
+.category-badge .badge-name{width:34mm;font-family:Poppins,Arial,sans-serif;font-size:4.3mm;font-weight:700;line-height:1;color:#fff;text-transform:uppercase;letter-spacing:.08mm}
+.category-badge .badge-value{font-family:Georgia,"Times New Roman",serif;font-size:10mm;font-weight:700;line-height:.88;color:#fff}
+.category-badge .badge-designation{width:34mm;font-family:Poppins,Arial,sans-serif;font-size:2.1mm;font-weight:700;line-height:1.02;color:#fff;text-transform:uppercase;margin-top:.8mm;letter-spacing:.12mm}
+</style>
+</head>
+<body>
+<main class="certificate">
+  <i class="corner tl"></i><i class="corner tl-accent"></i><i class="corner tr"></i><i class="corner tr-accent"></i>
+  <i class="corner bl"></i><i class="corner bl-accent"></i><i class="corner br"></i><i class="corner br-accent"></i>
+  <div class="lower-left-panel"></div>
+  <div class="field"></div>
+  <div class="candidate-photo"><img src="{{ photo }}" alt="Candidate photograph"></div>
+  <div class="event-date">INTERNATIONAL TEACHER’S<br>DAY - 2027</div>
+  <div class="brand">{% if logo %}<img src="{{ logo }}" alt="Achariya World Class Education logo">{% endif %}</div>
+  {% set category_name = category | default("Achievement", true) | replace("_"," ") %}
+  <header class="heading">
+    <h1>CERTIFICATE</h1>
+    <h2>OF {{ category_name | upper }}</h2>
+  </header>
+  <div class="prelude">This certificate is proudly presented to</div>
+  <div class="recipient">{{ name }}</div>
+  <div class="department-row"><span>Of</span> <span class="department">{{ department | default("Department", true) }}</span></div>
+  <div class="statement">
+    {% if category_name | lower == "attendance" %}
+      has Secured <strong>100% of Attendance</strong> during the Academic Year {{ academic_year | default("2024-25", true) }}.
+    {% else %}
+      {{ achievement | default("has been recognised for outstanding achievement", true) }}.
+    {% endif %}
+  </div>
+  <div class="thanks">Happy for your Contribution to our Success!!!</div>
+  <div class="signature">
+    <div class="signature-script">J. Arawindhan</div>
+    <div class="signature-line">Tr. J. Arawindhan</div>
+    <div class="signature-role">(Chief Mentor)</div>
+    <div class="signature-tagline">*Tr-Teacher... Trainer... Transformer... Trendsetter...</div>
+    <div class="signature-designation">{{ designation | default("Achariya World Class Education", true) }}</div>
+  </div>
+  {% if category_name | lower == "attendance" %}
+  <div class="category-badge" aria-label="100 percent attendance certificate">
+    <i class="leaf-left"></i><i class="leaf-right"></i>
+    <span class="badge-value">100%</span>
+    <span class="badge-name">Attendance</span>
+    <span class="badge-designation">World Class Education</span>
+  </div>
+  {% else %}
+  <div class="category-badge" aria-label="{{ category_name }} certificate">
+    <i class="leaf-left"></i><i class="leaf-right"></i>
+    <span class="badge-name">{{ category_name }}</span>
+    <span class="badge-designation">World Class Education</span>
+  </div>
+  {% endif %}
+</main>
+</body>
+</html>
